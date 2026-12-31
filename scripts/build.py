@@ -3,6 +3,8 @@
     python scripts/build.py                   -> build/index.html (local preview)
     python scripts/build.py --standalone OUT  -> OUT, a blog-ready page, e.g.
         ../jonswain.github.io/visualisations/whau-conditions/index.html
+    python scripts/build.py --embed OUT       -> OUT, a plain single-file page to share
+        (no analytics, share tags or blog links)
 
 Tides are fixed predictions, so they're baked in. Weather and rain come from Open-Meteo in the
 browser.
@@ -14,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from standalone import wrap  # noqa: E402
+from standalone import embed, wrap  # noqa: E402
 
 SLUG = "whau-conditions"
 DESCRIPTION = ("Tide, Whau Stream flow, wind and light for rowing on the Whau River in Auckland, "
@@ -33,10 +35,15 @@ def build():
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--standalone", type=Path, help="write a blog-ready page to this path")
+    ap.add_argument("--embed", type=Path, help="write a plain page to share to this path")
     args = ap.parse_args()
-    out = args.standalone or ROOT / "build" / "index.html"
+    if args.embed:
+        out, html = args.embed, embed(build())
+    else:
+        out = args.standalone or ROOT / "build" / "index.html"
+        html = wrap(build(), SLUG, DESCRIPTION, IMAGE)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(wrap(build(), SLUG, DESCRIPTION, IMAGE))
+    out.write_text(html)
     print(out, out.stat().st_size)
 
 

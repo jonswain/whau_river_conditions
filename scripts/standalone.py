@@ -62,3 +62,10 @@ def wrap(page, slug, description, image):
 <a class="vis-back" href="/visualisations/">&larr; Jon Swain &middot; Visualisations</a>
 """
     return head + body + "\n</body>\n</html>\n"
+
+
+def embed(page):
+    """A plain standalone document for sharing: no analytics, canonical/share tags or blog links."""
+    return ('<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+            + page + "\n</html>\n")

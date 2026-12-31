@@ -26,6 +26,7 @@ scripts/standalone.py         blog wrapper (same as the rowing projects)
 python scripts/build_tides.py            # after adding a new LINZ CSV
 python scripts/build.py                  # build/index.html for local preview
 python scripts/build.py --standalone ../jonswain.github.io/visualisations/whau-conditions/index.html
+python scripts/build.py --embed build/whau-river-conditions.html   # plain single file to share
 ```
 
 Only the Python standard library is needed (3.9+).
